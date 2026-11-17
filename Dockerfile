@@ -1,7 +1,7 @@
 FROM alpine:latest
 
-ARG PB_VERSION=0.42.2
-ARG PB_RELEASE_ID=nlcqgjut5l420og
+ARG PB_VERSION=0.42.3
+ARG PB_RELEASE_ID=g6762h1kvtb6s2s
 
 # RUN apk add --no-cache \
 #     unzip \
