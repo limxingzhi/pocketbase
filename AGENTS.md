@@ -8,7 +8,7 @@ Thin wrapper that downloads a [PocketBase](https://pocketbase.io/) release binar
 |---|---|
 | `Dockerfile` | `ADD` (auto-unpacks) the official zip from ganigeorgiev.com |
 | `.github/workflows/deploy.yaml` | CI/CD: multi-arch build + push to ghcr.io on push to `main` |
-| `.crush/skills/upgrade-version/SKILL.md` | Crush skill to automate version bumps |
+| `.agents/skills/upgrade-version/SKILL.md` | Skill to automate version bumps |
 
 ## Version management
 
@@ -36,7 +36,7 @@ curl -sfL --get https://ganigeorgiev.com/api/collections/releases/records \
   --data-urlencode 'filter=channel.name="default" && channel.repository.name="pocketbase" && channel.repository.project.name="pocketbase"'
 ```
 
-Or run `.crush/skills/upgrade-version/latest-version.sh`, which prints
+Or run `.agents/skills/upgrade-version/latest-version.sh`, which prints
 `<version> <record-id>`.
 
 ## CI/CD
@@ -59,4 +59,4 @@ docker run -p 8080:8080 pocketbase:local
 - A mismatched `ARG PB_RELEASE_ID` fails the build or, worse, silently points at a different release record; always bump it with `PB_VERSION`
 - The `ADD` is hardcoded to `linux_amd64` even though CI builds `linux/amd64,linux/arm64`, so the arm64 image ships an amd64 binary
 - The date tag (`%Y.%m.%d`) is computed fresh each CI run — not committed
-- `.crush/` is gitignored except `crush.json` and `skills/`
+- Skills live in `.agents/skills/` (self-describing via `SKILL.md` frontmatter; no separate registry)

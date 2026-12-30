@@ -8,7 +8,7 @@ user-invocable: true
 
 Bump the project version across all files. PocketBase releases are published on
 `https://ganigeorgiev.com/pocketbase/pocketbase/releases` (GitHub releases stopped
-at 0.40.6). The deployment repo (`/root/pocketbase`) stores the release in three places:
+at 0.40.6). This repo stores the release in three places:
 
 1. **`Dockerfile`** — `ARG PB_VERSION=<version>`
 2. **`Dockerfile`** — `ARG PB_RELEASE_ID=<release-record-id>`
@@ -21,10 +21,11 @@ The record id is required because release files are served from
 
 ### 1. Figure out the new version
 
-If the user didn't specify a version, run the `latest-version.sh` script:
+If the user didn't specify a version, run the `latest-version.sh` script from the
+repo root:
 
 ```bash
-./latest-version.sh
+.agents/skills/upgrade-version/latest-version.sh
 ```
 
 It queries the release API on `ganigeorgiev.com` and prints two space-separated
